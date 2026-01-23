@@ -1,4 +1,3 @@
-import React from "react";
 import photo1 from "../assets/photo1.webp";
 import photo2 from "../assets/photo2.webp";
 import photo3 from "../assets/photo3.webp";
@@ -16,8 +15,10 @@ import photo14 from "../assets/photo14.webp";
 
 export default function PhotoMarquee() {
   const images = [
-    photo1, photo2, photo3, photo4, photo5, photo6, photo7,
-    photo8, photo9, photo10, photo11, photo12, photo13, photo14
+    photo1, photo2, photo3, photo4,
+    photo5, photo6, photo7, photo8,
+    photo9, photo10, photo11, photo12,
+    photo13, photo14
   ];
 
   return (
@@ -31,7 +32,10 @@ export default function PhotoMarquee() {
           <div key={idx} className="flex-shrink-0 rounded-lg overflow-hidden shadow-xl border border-gray-100">
             <img
               src={img}
-              alt={`photo-${idx}`}
+              alt=""
+              loading={idx < 4 ? "eager" : "lazy"}
+              decoding="async"
+              fetchpriority={idx < 4 ? "high" : "low"}
               className="h-56 w-auto object-cover transition-transform duration-500 hover:scale-105"
             />
           </div>
