@@ -29,14 +29,16 @@ export default function PhotoMarquee() {
 
       <div className="flex gap-6 animate-marquee hover:pause">
         {images.concat(images).map((img, idx) => (
-          <div key={idx} className="flex-shrink-0 rounded-lg overflow-hidden shadow-xl border border-gray-100">
+          <div
+            key={idx}
+            className="flex-shrink-0 h-56 rounded-lg overflow-hidden shadow-xl border border-gray-100"
+          >
             <img
               src={img}
               alt=""
-              loading={idx < 4 ? "eager" : "lazy"}
               decoding="async"
               fetchpriority={idx < 4 ? "high" : "low"}
-              className="h-56 w-auto object-cover transition-transform duration-500 hover:scale-105"
+              className="h-full w-auto object-cover transition-transform duration-500 hover:scale-105"
             />
           </div>
         ))}
@@ -51,7 +53,7 @@ export default function PhotoMarquee() {
         .animate-marquee {
           display: flex;
           width: max-content;
-          animation: marquee 60s linear infinite;
+          animation: marquee 45s linear infinite;
         }
         .animate-marquee.hover\\:pause:hover {
           animation-play-state: paused;
