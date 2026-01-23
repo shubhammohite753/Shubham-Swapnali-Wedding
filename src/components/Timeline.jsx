@@ -7,9 +7,7 @@ import {
   MicrophoneIcon,
   StarIcon,
   HeartIcon,
-  CakeIcon,
   FireIcon,
-  TruckIcon,
 } from "@heroicons/react/24/solid";
 import travelMap from "../assets/toReached.webp";
 

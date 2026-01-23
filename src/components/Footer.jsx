@@ -117,7 +117,7 @@ export function Footer() {
               </h4>
 
               <a
-                href="mailto:wedding@example.com"
+                href=""
                 className="flex items-center gap-2 text-gray-700 hover:!text-[#c4982d]"
               >
                 <EnvelopeIcon className="w-4 h-4" />
@@ -125,7 +125,7 @@ export function Footer() {
               </a>
 
               <a
-                href="tel:+919876543210"
+                href=""
                 className="flex items-center gap-2 text-gray-700 hover:!text-[#c4982d]"
               >
                 <PhoneIcon className="w-4 h-4" />
