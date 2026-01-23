@@ -1,21 +1,23 @@
 import { useState, useEffect } from "react";
-import photo1 from "../assets/photo1.JPG";
-import photo2 from "../assets/photo2.JPG";
-import photo3 from "../assets/photo3.JPG";
-import photo4 from "../assets/photo4.JPG";
-import photo5 from "../assets/photo5.JPG";
-import logo from "../assets/logo2.png";
+import photo1 from "../assets/photo1.webp";
+import photo2 from "../assets/photo2.webp";
+import photo3 from "../assets/photo3.webp";
+import photo4 from "../assets/photo4.webp";
+import photo5 from "../assets/photo5.webp";
+import { motion } from "framer-motion";
 
 export function Hero() {
   const allImages = [photo1, photo2, photo3, photo4, photo5];
   const desktopImages = [photo1, photo2, photo5];
-
+  const text = "Shubham & Swapnali";
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isDesktop, setIsDesktop] = useState(false);
+  const [isNavOpen, setIsNavOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
 
-  // Detect screen size
+  // Screen size detection
   useEffect(() => {
-    const checkScreen = () => setIsDesktop(window.innerWidth >= 1024); // lg breakpoint
+    const checkScreen = () => setIsDesktop(window.innerWidth >= 768);
     checkScreen();
     window.addEventListener("resize", checkScreen);
     return () => window.removeEventListener("resize", checkScreen);
@@ -23,7 +25,7 @@ export function Hero() {
 
   const backgroundImages = isDesktop ? desktopImages : allImages;
 
-  // Auto-rotate background every 5s
+  // Background rotation
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentImageIndex((prev) => (prev + 1) % backgroundImages.length);
@@ -31,74 +33,174 @@ export function Hero() {
     return () => clearInterval(interval);
   }, [backgroundImages]);
 
+  // Scroll spy for active menu
+  useEffect(() => {
+    const sections = ["home", "story", "venue", "timeline", "contact us"];
+
+    const onScroll = () => {
+      const scrollPos = window.scrollY + 120;
+
+      sections.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          const top = el.offsetTop;
+          const height = el.offsetHeight;
+          if (scrollPos >= top && scrollPos < top + height) {
+            setActiveSection(id);
+          }
+        }
+      });
+    };
+
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <section
-      id="home"
-      className="relative w-full h-screen flex flex-col overflow-hidden"
-    >
-      {/* Sliding Background Images */}
-      <div className="absolute inset-0 w-full h-full">
+    <section id="home" className="relative w-full h-screen overflow-hidden">
+      {/* Background */}
+      <div className="absolute inset-0">
         {backgroundImages.map((img, index) => (
           <div
             key={index}
-            className={`absolute inset-0 transition-opacity duration-1000
-              ${index === currentImageIndex ? "opacity-100 scale-100" : "opacity-0 scale-110"}
-            `}
+            className={`absolute inset-0 transition-opacity duration-1000 ${
+              index === currentImageIndex ? "opacity-100" : "opacity-0"
+            }`}
             style={{
               backgroundImage: `url(${img})`,
               backgroundSize: "cover",
               backgroundPosition: isDesktop ? "center 20%" : "center",
             }}
-          >
-            {/* Decorative glowing circles */}
-            <div className="absolute inset-0 opacity-10">
-              <div className="absolute top-10 left-10 w-48 h-48 bg-white rounded-full mix-blend-screen filter blur-3xl animate-pulse"></div>
-              <div className="absolute bottom-10 right-10 w-48 h-48 bg-white rounded-full mix-blend-screen filter blur-3xl animate-pulse delay-1000"></div>
-              <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-white rounded-full mix-blend-screen filter blur-3xl animate-pulse delay-500"></div>
-            </div>
-          </div>
+          />
         ))}
-
-        {/* Dark overlay */}
         <div className="absolute inset-0 bg-black/40"></div>
       </div>
 
-      {/* Navigation & Main Content */}
-      <nav className="absolute top-2 sm:top-8 left-0 right-0 z-50">
-        <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
-          <div className="flex justify-center items-center py-3 sm:py-4 overflow-x-auto scrollbar-hide space-x-2 text-sm sm:text-base md:text-lg whitespace-nowrap">
-            {["HOME", "STORY", "VENUE", "TIMELINE", "CONTACT US"].map((item) => (
-              <a
-                key={item}
-                href={`#${item.toLowerCase()}`}
-                className="text-white hover:text-amber-100 transition-colors duration-300 font-semibold px-3 py-1 uppercase tracking-wide"
+      {/* NAVBAR */}
+      <nav className="absolute top-0 lg:top-4 left-0 right-0 z-50">
+        <div className="max-w-7xl mx-auto px-6 flex items-center justify-end lg:justify-center h-16">
+          {/* MOBILE MENU */}
+          <section className="flex lg:hidden">
+            <div
+              className="space-y-2 cursor-pointer"
+              onClick={() => setIsNavOpen((prev) => !prev)}
+            >
+              <span className="block h-0.5 w-8 bg-white"></span>
+              <span className="block h-0.5 w-8 bg-white"></span>
+              <span className="block h-0.5 w-8 bg-white"></span>
+            </div>
+
+            <div className={isNavOpen ? "showMenuNav" : "hideMenuNav"}>
+              <div
+                className="absolute top-4 right-4"
+                onClick={() => setIsNavOpen(false)}
               >
-                {item}
-              </a>
-            ))}
-          </div>
+                ✕
+              </div>
+
+              <ul className="flex flex-col items-center space-y-8 uppercase font-semibold">
+                {["HOME", "STORY", "VENUE", "TIMELINE", "CONTACT US"].map(
+                  (item) => (
+                    <li key={item}>
+                      <a
+                        href={`#${item.toLowerCase()}`}
+                        onClick={() => setIsNavOpen(false)}
+                        className={`transition-colors ${
+                          activeSection === item.toLowerCase()
+                            ? "!text-[#c4982d]"
+                            : "!text-gray-800 hover:!text-[#c4982d]"
+                        }`}
+                      >
+                        {item}
+                      </a>
+                    </li>
+                  ),
+                )}
+              </ul>
+            </div>
+          </section>
+
+          {/* DESKTOP MENU */}
+          <ul className="hidden lg:flex space-x-10">
+            {["HOME", "STORY", "VENUE", "TIMELINE", "CONTACT US"].map(
+              (item) => (
+                <li key={item}>
+                  <a
+                    href={`#${item.toLowerCase()}`}
+                    className={`uppercase font-medium tracking-[2px] text-[12px] leading-[1em] transition-colors ${
+                      activeSection === item.toLowerCase()
+                        ? "!text-[#c4982d]"
+                        : "!text-white hover:!text-[#c4982d]"
+                    }`}
+                  >
+                    {item}
+                  </a>
+                </li>
+              ),
+            )}
+          </ul>
         </div>
       </nav>
 
-      <div className="absolute inset-0 flex items-center justify-center z-40 px-4 sm:px-6 lg:px-8">
-        <div className="text-center space-y-8 max-w-4xl mx-auto animate-fade-in">
-          <p className="text-white text-sm sm:text-base md:text-lg lg:text-xl font-light tracking-widest uppercase drop-shadow-lg">
+      {/* HERO CONTENT */}
+      <div className="absolute inset-0 flex items-center justify-center z-40">
+        <div className="text-center space-y-6 animate-fade-in">
+          <p className="text-white tracking-widest uppercase">
             We are getting married
           </p>
-          <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-serif font-bold text-white leading-tight drop-shadow-2xl">
-            Shubham <span className="text-rose-200">&</span> Swapnali
-          </h1>
+          <motion.div
+            initial="hidden"
+            animate="visible"
+            variants={{
+              visible: {
+                transition: { staggerChildren: 0.08 },
+              },
+            }}
+            className="[font-variant:no-contextual] font-['Telma'] font-bold 
+             text-4xl sm:text-5xl md:text-6xl lg:text-7xl 
+             text-center text-[#E2DFD2] leading-tight"
+          >
+            {text.split("").map((char, i) => (
+              <motion.span
+                key={i}
+                variants={{
+                  hidden: { opacity: 0, y: 20 },
+                  visible: { opacity: 1, y: 0 },
+                }}
+                transition={{ duration: 0.6, ease: "easeOut" }}
+                className={char === "&" ? "text-[#c4982d] mx-2" : ""}
+              >
+                {char}
+              </motion.span>
+            ))}
+          </motion.div>
         </div>
       </div>
 
-      {/* Animations */}
+      {/* CSS */}
       <style>{`
-        * { scroll-behavior: smooth; }
+        .hideMenuNav {
+          display: none;
+        }
+        .showMenuNav {
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100vh;
+          background: white;
+          z-index: 50;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        }
         @keyframes fade-in {
           from { opacity: 0; transform: translateY(20px); }
           to { opacity: 1; transform: translateY(0); }
         }
-        .animate-fade-in { animation: fade-in 0.8s ease-out forwards; }
+        .animate-fade-in {
+          animation: fade-in 0.8s ease-out forwards;
+        }
       `}</style>
     </section>
   );

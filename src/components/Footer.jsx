@@ -3,7 +3,6 @@ import {
   EnvelopeIcon,
   PhoneIcon,
   MapPinIcon,
-  ArrowRightIcon,
   HeartIcon,
   ShareIcon,
   CameraIcon,
@@ -33,7 +32,7 @@ const item = {
 
 export function Footer() {
   return (
-    <footer className="relative bg-white border-t border-gray-200">
+    <footer id="contact us" className="relative bg-white border-t border-gray-200">
       <div className="relative z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-6">
           {/* Grid */}
@@ -56,9 +55,18 @@ export function Footer() {
           >
             {/* Couple Info */}
             <motion.div variants={item} className="flex flex-col gap-4">
-              <h3 className="text-gray-900 font-serif text-2xl sm:text-3xl font-bold">
-                Shubham & Swapnali
-              </h3>
+
+<motion.h3
+  initial={{ opacity: 0, y: 15 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  viewport={{ once: true }}
+  transition={{ duration: 0.8, ease: "easeOut" }}
+  className="text-gray-900 text-2xl sm:text-3xl font-bold tracking-wider"
+>
+  Shubham & Swapnali
+</motion.h3>
+
+              {/* <img src={bird} alt="Couple" className="w-0 h-32" /> */}
               <p className="text-rose-500 font-semibold">Together Forever</p>
               <p className="text-gray-600 text-sm sm:text-base leading-relaxed">
                 Celebrating our love story with family and friends on February
@@ -73,14 +81,13 @@ export function Footer() {
               </h4>
 
               <nav className="flex flex-col gap-3">
-                {["Home", "Venue & Timeline", "Music Requests"].map((label) => (
+                {["Home","Story", "Venue & Timeline",].map((label) => (
                   <motion.a
                     key={label}
                     href="#"
                     whileHover={{ x: 6 }}
-                    className="flex items-center gap-2 text-gray-700 hover:text-rose-500 transition-colors"
+                    className="flex items-center gap-2 text-gray-700 hover:!text-[#c4982d] transition-colors"
                   >
-                    <ArrowRightIcon className="w-4 h-4" />
                     {label}
                   </motion.a>
                 ))}
@@ -94,12 +101,12 @@ export function Footer() {
 
               <p className="grid grid-cols-[20px_1fr] gap-2 text-gray-800">
                 <MapPinIcon className="w-5 h-5 text-rose-500" />
-                <span>February 10, 2026</span>
+                <span className="text-gray-700 hover:!text-[#c4982d] flex items-center">February 10, 2026</span>
               </p>
 
               <p className="grid grid-cols-[20px_1fr] gap-2 text-gray-800">
                 <MapPinIcon className="w-5 h-5 text-rose-500" />
-                <span>Suyash Lawns, Chalisgaon, Maharashtra</span>
+                <span className="text-gray-700 hover:!text-[#c4982d] flex items-center">Suyash Lawns, Chalisgaon, MH</span>
               </p>
             </motion.div>
 
@@ -111,7 +118,7 @@ export function Footer() {
 
               <a
                 href="mailto:wedding@example.com"
-                className="flex items-center gap-2 text-gray-700 hover:text-rose-500"
+                className="flex items-center gap-2 text-gray-700 hover:!text-[#c4982d]"
               >
                 <EnvelopeIcon className="w-4 h-4" />
                 Email Us
@@ -119,7 +126,7 @@ export function Footer() {
 
               <a
                 href="tel:+919876543210"
-                className="flex items-center gap-2 text-gray-700 hover:text-rose-500"
+                className="flex items-center gap-2 text-gray-700 hover:!text-[#c4982d]"
               >
                 <PhoneIcon className="w-4 h-4" />
                 Call Us
@@ -137,8 +144,8 @@ export function Footer() {
                       flex items-center justify-center
                       rounded-full
                       bg-gray-100
-                      text-gray-700
-                      hover:bg-rose-500 hover:text-white
+                      text-gray-700 hover:!text-[#c4982d]
+                      hover:bg-white 
                       transition-colors
                     "
                   >

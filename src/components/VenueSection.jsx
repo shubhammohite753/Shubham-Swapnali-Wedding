@@ -1,9 +1,8 @@
 import Timeline from "./Timeline";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import shubhamInvi from "../assets/shubhamInvitition.jpeg";
-import swapnaliInvi from "../assets/swapnaliInvitition.jpeg";
-import travelMap from "../assets/toReached.png"; // Your generated infographic
+import shubhamInvi from "../assets/shubhamInvitition.webp";
+import swapnaliInvi from "../assets/swapnaliInvitition.webp";
 
 export function VenueSection() {
   const [currentInvitation, setCurrentInvitation] = useState(0);
