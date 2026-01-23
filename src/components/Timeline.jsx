@@ -87,15 +87,16 @@ function Timeline() {
             {/* Map */}
             <div
               className="
-     relative
-    mx-auto
-    w-full
-    max-w-sm
-    sm:max-w-md
-    md:max-w-lg
-    h-44
-    sm:h-52
-    md:h-56
+              relative mx-auto w-full max-w-sm sm:max-w-md md:max-w-lg aspect-[16/9]
+    //  relative
+    // mx-auto
+    // w-full
+    // max-w-sm
+    // sm:max-w-md
+    // md:max-w-lg
+    // h-44
+    // sm:h-52
+    // md:h-56
     rounded-xl
     overflow-hidden
     shadow-lg
@@ -104,9 +105,11 @@ function Timeline() {
     "
             >
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3775.6557894945526!2d74.9886331!3d20.4548666!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bd955405244a0cb%3A0x6e1a8a7644437a56!2sSuyash%20Lawns!5e0!3m2!1sen!2sin!4v1234567890"
+                src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d14953.005412578072!2d74.988633!3d20.454867000000004!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bd955405244a0cb%3A0x6e1a8a7644437a56!2sSuyash%20Lawns!5e0!3m2!1sen!2sus!4v1769160961147!5m2!1sen!2sus"
                 className="w-full h-full"
                 loading="lazy"
+                allowFullScreen
+                referrerPolicy="no-referrer-when-downgrade"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none" />
             </div>
